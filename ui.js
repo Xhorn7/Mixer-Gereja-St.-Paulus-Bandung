@@ -146,7 +146,7 @@ function refresh(){const x=E();
  desk.style.setProperty('--nb',U.nameb);$('#lcd').style.filter=`brightness(${.45+U.panel*.69})`;desk.style.filter='';desk.style.backgroundColor='';
  const k=JSON.stringify([x.eq,x.eqOn,x.hpf,x.hpfOn]);if(k!==cv){cv=k;let d='';for(let i=0;i<=228;i+=2){const y=43-resp(x,20*1000**(i/228))*2.05;d+=(i?'L':'M')+i+' '+Math.max(0,Math.min(86,y)).toFixed(1)}
   $('#curve').innerHTML=[100,1000,10000].map(f=>{const X=228*Math.log10(f/20)/3;return`<path d="M${X} 0V86" stroke="#2a4fc0"/><text x="${X-9}" y="83" fill="#fff" font-size="9">${f<1000?f:f/1000+'k'}</text>`}).join('')+[-10,0,10].map(g=>`<path d="M0 ${43-g*2.05}H228" stroke="#2a4fc0"/><text x="2" y="${40-g*2.05}" fill="#fff" font-size="9">${g>0?'+':''}${g}</text>`).join('')+`<path d="${d}L228 43L0 43Z" fill="#1fd01f88"/><path d="${d}" fill="none" stroke="#4dff3a" stroke-width="2"/>`}
- $$('[data-listen]').forEach(e=>e.classList.toggle('on',e.dataset.listen===U.listen));$('#undo').disabled=!hist.length}
+ $$('[data-listen]').forEach(e=>e.classList.toggle('on',e.dataset.listen===U.listen));$('#undo').disabled=!hist.length;dispatchEvent(new Event('mixer'))}
 
 /* ---------- input ---------- */
 let g=null,rq=0;const soon=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;refresh();sync()})};
