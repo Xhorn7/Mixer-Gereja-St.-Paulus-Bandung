@@ -14,6 +14,7 @@ Untuk satu file yang gampang dikirim, jalankan `python3 pack.py`. Hasilnya `simu
 - `audio.js`: mesin suara dan noise
 - `ui.js`: konsol dan layar
 - `kamera.js`: badan 3D, putar, geser, zoom
+- `fonts.css`: font Barlow (lisensi OFL di `fonts.LICENSE`)
 - `gl.js`: bodi 3D WebGL (pakai three.js, lisensi MIT di `three.LICENSE`)
 - `latihan.js`: misi, cari masalah, kuis, multitrack, sound system
 

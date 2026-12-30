@@ -10,7 +10,9 @@ up.append(uf,kn);low.append(lf,caps);up.style.transform=`rotateX(${-HINGE}deg)`;
 /* ---------- kamera ---------- */
 const C={x:0,y:0,s:.5,rx:0,rz:0},MIN=.12,MAX=3.2;let auto='tiga',raf=0;SIM.HINGE=HINGE;
 // Skala z kecil setelah perspective(): bentuk sama, tapi Chrome nggak lagi menghilangkan sebagian panel saat di-zoom
-const put=()=>{desk.style.transform=`translate(${C.x}px,${C.y}px) scale3d(${C.s},${C.s},.01) translate(700px,930px) perspective(4200px) rotateX(${C.rx}deg) rotateZ(${C.rz}deg) translate(-700px,-930px)`;SIM.oncam?.()};
+// Layar sentuh digambar ulang di resolusi yang pas, supaya tetap tajam waktu di-zoom
+let crispT=0,lz=0;function crisp(){const l=$('#lcd'),z=Math.max(.5,Math.min(innerWidth<900?4:6,Math.ceil(C.s*.8587*(devicePixelRatio||1)*2)/2));if(z===lz)return;lz=z;l.style.zoom=z;l.style.left=l.style.top=10/z+'px';l.style.transform=`scale(${.8587/z})`}
+const put=()=>{desk.style.transform=`translate(${C.x}px,${C.y}px) scale3d(${C.s},${C.s},.01) translate(700px,930px) perspective(4200px) rotateX(${C.rx}deg) rotateZ(${C.rz}deg) translate(-700px,-930px)`;SIM.oncam?.();clearTimeout(crispT);crispT=setTimeout(crisp,140)};
 const clampA=()=>{C.rx=Math.max(-10,Math.min(74,C.rx));C.rz=((C.rz+180)%360+360)%360-180};
 function union(els){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const e of els){const r=e.getBoundingClientRect();a=Math.min(a,r.left);b=Math.min(b,r.top);c=Math.max(c,r.right);d=Math.max(d,r.bottom)}return{x:a,y:b,w:c-a,h:d-b}}
 // Posisi kamera supaya sekelompok elemen pas di layar
