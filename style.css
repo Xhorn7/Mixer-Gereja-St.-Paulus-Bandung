@@ -194,3 +194,4 @@ header .go{background:#ff6a3d!important;color:#1a0d07!important}header .go.on{ba
 #pop{background:#141d33;border:1px solid #4d659b;border-radius:6px}#pop h2{font-size:22px}#pop .flow{font:500 17px/1.35 'Barlow Condensed',Arial}#pop .flow button{font-size:16px}#pop .flow h3{font-size:18px}#pop td{border-color:#2d3d63}
 #pop .flow input,#pop .flow select{font-size:16px}
 .gl #desk #bez{box-shadow:none;border-radius:6px}
+@media(min-width:1100px) and (max-width:1360px){header{gap:8px!important}header button,header select{padding-left:10px!important;padding-right:10px!important}}
