@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Simulasi mixer gereja QL1</title>
+<meta name="claude:search" content="Simulator mixer digital Yamaha QL1 untuk latihan sound gereja. Ada kenalan tombol, misi bertahap, cari masalah, kuis tombol, main bebas, multitrack, dan simulasi ruangan, dengan noise mic, gemuruh AC, kresek wireless, dan feedback yang bisa dibereskan. Tampilannya konsol hitam realistis di latar kayu cokelat dengan panel panduan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=VT323&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<aside id="side" aria-label="Panduan">
+ <h1>Simulator mixer gereja</h1>
+ <p class="dim">Meniru QL1 di foto gereja lu. Buat belajar, tidak berafiliasi dengan Yamaha.</p>
+ <nav id="modes"><button data-mode="tur" class="wide">Kenalan dulu</button><button data-mode="misi">Misi</button><button data-mode="cari">Cari masalah</button><button data-mode="kuis">Kuis tombol</button><button data-mode="bebas">Main bebas</button><button data-mode="multi">Multitrack</button><button data-mode="ruang">Sound system</button></nav>
+ <section id="panel"></section>
+ <section id="bebas" hidden><p>Mixer lu sendiri. Setelan di sini kesimpan di browser ini.</p><label class="fld">Siapa yang bunyi<select id="situasi"></select></label><label class="file">Audio sendiri ke channel terpilih<input type="file" id="file" accept="audio/*"></label></section>
+ <h2>Cara pakai</h2>
+ <p>Fader dan knob: geser naik turun. Knob yang sudah diklik juga bisa pakai scroll. Tahan <kbd>Shift</kbd> buat gerakan halus, dobel klik buat balik ke nilai awal. Panah atas bawah ngatur kontrol terakhir.</p>
+ <h2>Yang belum sama dengan konsol asli</h2>
+ <p class="dim">Setelan channel selain LEKTOR, bank 17–32, ST IN, bank B, dan user defined keys masih contoh. Nggak ada: efek rack selain GEQ, Dante, jenis gate dan kompresor lain, matrix ke output beneran. Gate dan kompresor dihitung sekitar 60 kali per detik, jadi attack paling cepat nggak persis. Suara orang, koor, dan organ buatan komputer.</p>
+</aside>
+<div id="right"><header>
+ <button id="toggle" aria-expanded="false" aria-controls="side">Panduan</button>
+ <button id="power" class="go">Nyalakan suara</button>
+ <label>Semut <select id="noise"><option value="-1">Bersih</option><option value="0" selected>Real</option><option value="1">Parah</option></select></label>
+ <div class="seg" role="group" aria-label="Dengar dari"><button data-listen="pa">Speaker</button><button data-listen="hp">Headphone</button></div>
+ <div class="seg" role="group" aria-label="Tampilan"><button data-view="fit">Utuh</button><button data-view="lcd">Layar</button><button data-view="fader">Fader</button></div>
+ <button id="undo">Undo</button>
+</header>
+<p id="status" role="status">Tekan “Nyalakan suara”, terus pilih misi di panduan.</p>
+<div id="now" hidden><span></span><button id="show">Tunjukin</button></div>
+<main id="scroller"><div id="sizer"><div id="desk"></div></div></main></div>
+<script src="state.js"></script><script src="audio.js"></script><script src="ui.js"></script><script src="latihan.js"></script>
+</body></html>
