@@ -1,0 +1,65 @@
+{
+  "name": "mixer-gereja",
+  "productName": "Simulator Mixer Gereja",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3D digital mixer training simulator for church sound teams",
+  "author": "Xhorn7",
+  "homepage": "https://xhorn7.github.io/Mixer-Gereja-St.-Paulus-Bandung/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Xhorn7/Mixer-Gereja-St.-Paulus-Bandung.git"
+  },
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke",
+    "dist": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "io.github.xhorn7.mixergereja",
+    "directories": {
+      "output": "dist",
+      "buildResources": "desktop"
+    },
+    "files": [
+      "index.html",
+      "*.css",
+      "*.js",
+      "*.LICENSE",
+      "desktop/main.js",
+      "desktop/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "desktop/icon.png"
+    },
+    "nsis": {
+      "artifactName": "Mixer-Gereja-Setup.${ext}",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Xhorn7",
+        "repo": "Mixer-Gereja-St.-Paulus-Bandung"
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

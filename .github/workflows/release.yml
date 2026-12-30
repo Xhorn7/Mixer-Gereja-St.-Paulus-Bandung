@@ -1,0 +1,78 @@
+# Every change to the app on main becomes a new Windows release.
+# Installed copies pick it up through electron-updater.
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: ['*.js', '*.css', index.html, package.json, package-lock.json, 'desktop/**', .github/workflows/release.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  build:
+    name: Build and release
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults: { run: { shell: pwsh } }
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      previous: ${{ steps.v.outputs.previous }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Set version
+        id: v
+        run: |
+          $base = (Get-Content package.json | ConvertFrom-Json).version -replace '\.\d+$', ''
+          $version = "$base.${{ github.run_number }}"
+          $previous = gh release list --limit 1 --json tagName --jq '.[0].tagName'
+          npm version $version --no-git-tag-version
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "previous=$previous" >> $env:GITHUB_OUTPUT
+      - run: npm ci
+      - run: npm run dist
+      - name: Open the built app and check that it loads
+        run: |
+          $p = Start-Process "dist/win-unpacked/Simulator Mixer Gereja.exe" -ArgumentList "--smoke" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Smoke test failed: $($p.ExitCode)" }
+      - name: Publish release
+        run: |
+          $v = "${{ steps.v.outputs.version }}"; $prev = "${{ steps.v.outputs.previous }}"
+          $changes = if ($prev) { git log "$prev..HEAD" --no-merges --pretty="- %s" } else { "- First Windows release" }
+          $notes = @("## Changes", "") + $changes + @("", "## Install", "", "Download **Mixer-Gereja-Setup.exe** and run it (Windows 10 or 11, 64-bit). Installed copies update themselves.")
+          $notes | Set-Content notes.md -Encoding utf8
+          gh release create "v$v" dist/Mixer-Gereja-Setup.exe dist/Mixer-Gereja-Setup.exe.blockmap dist/latest.yml --target $env:GITHUB_SHA --title "v$v" --notes-file notes.md
+          if ($LASTEXITCODE) { throw "Release failed" }
+
+  update-test:
+    name: Old version updates itself
+    needs: build
+    if: needs.build.outputs.previous != ''
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults: { run: { shell: pwsh } }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Install the previous release and let it update
+        run: |
+          gh release download "${{ needs.build.outputs.previous }}" -R $env:GITHUB_REPOSITORY -p Mixer-Gereja-Setup.exe
+          Start-Process ./Mixer-Gereja-Setup.exe -ArgumentList "/S" -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter "Simulator Mixer Gereja.exe" | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $exe) { throw "App was not installed" }
+          "Installed: $((Get-Item $exe).VersionInfo.ProductVersion)"
+          Get-Process "Simulator Mixer Gereja" -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Process $exe -ArgumentList "--install-update"
+          for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep 5
+            $now = if (Test-Path $exe) { (Get-Item $exe).VersionInfo.ProductVersion } else { "installing" }
+            if ($now -like "${{ needs.build.outputs.version }}*") { "Updated to $now"; exit 0 }
+          }
+          throw "Still at $now"
