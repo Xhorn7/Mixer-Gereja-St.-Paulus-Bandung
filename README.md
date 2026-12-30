@@ -13,6 +13,7 @@ Untuk satu file yang gampang dikirim, jalankan `python3 pack.py`. Hasilnya `simu
 - `state.js`: nama channel, setelan awal, scene
 - `audio.js`: mesin suara dan noise
 - `ui.js`: konsol dan layar
+- `kamera.js`: badan 3D, putar, geser, zoom
 - `latihan.js`: misi, cari masalah, kuis, multitrack, sound system
 
 Simulasi tidak resmi, tidak berafiliasi dengan Yamaha.

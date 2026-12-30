@@ -61,7 +61,7 @@ const KUIS=[['Matiin mic PASTOR',B('son2.3')],['Dengerin ALTAR di headphone aja'
 let kz=null,ti=0;
 
 /* ---------- alur ---------- */
-function hint(sel){const el=$(sel,$('#desk'));if(!el)return;closeSide();$$('.hint').forEach(e=>e.classList.remove('hint'));void el.offsetWidth;el.classList.add('hint');el.scrollIntoView({block:'center',inline:'center'});setTimeout(()=>el.classList.remove('hint'),4500)}
+function hint(sel){const el=$(sel,$('#desk'));if(!el)return;closeSide();$$('.hint').forEach(e=>e.classList.remove('hint'));void el.offsetWidth;el.classList.add('hint');SIM.focus(el);setTimeout(()=>el.classList.remove('hint'),4500)}
 function closeSide(){side.classList.remove('open');document.body.classList.remove('open');$('#toggle').textContent='Panduan';$('#toggle').setAttribute('aria-expanded','false')}
 $('#toggle').onclick=()=>{const o=side.classList.toggle('open');document.body.classList.toggle('open',o);$('#toggle').textContent=o?'Tutup panduan':'Panduan';$('#toggle').setAttribute('aria-expanded',o)};
 function base(){U.sel='ch2';U.bank=0;U.sof=0;U.cue=[];U.listen='pa';U.pop=null;U.mixTab='mix';U.dcaTab='dca';U.act='fader';U.osc=false;hist.length=0;SIM.pop()}

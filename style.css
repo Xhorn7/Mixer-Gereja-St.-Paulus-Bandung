@@ -14,14 +14,9 @@ header label{display:flex;align-items:center;gap:8px}
 .seg .on{background:#fff3e4;color:#3a2313}
 header .go{background:#e5381b;font-weight:700}header .go.on{background:#1d8a45}
 #status{margin:0;padding:0 16px 8px;font-size:15px;color:#f1d7bb;min-height:29px}
-#scroller{flex:1;overflow:auto;min-height:0;padding:0}
-#sizer{margin:0 auto;position:relative;overflow:hidden}
-#desk{width:1400px;height:1860px;position:absolute;left:0;top:0;transform-origin:0 0;border-radius:22px;user-select:none;-webkit-user-select:none;
- background:linear-gradient(90deg,#17181a,#303236 2%,#2b2d30 98%,#131415);box-shadow:inset 0 3px 1px #5d6066,inset 0 -14px 20px #101112}
 #desk *{position:absolute}#desk span *,#desk .flow *{position:static}
 #desk button{border:0;padding:0;margin:0;touch-action:manipulation}
 .panel{left:44px;top:116px;width:1170px;height:600px;background:#54575b;border-radius:10px;box-shadow:inset 0 1px 0 #83868b}
-.low{left:0;top:738px;width:1400px;height:8px;background:linear-gradient(#111,#4b4e52)}
 .logo{color:#d9dadc;font-weight:700;white-space:nowrap}
 .box{border:2px solid #c9cbce;border-radius:8px}
 .cap{background:#c9cbce;color:#222;font-size:13px;font-weight:600;text-align:center;border-radius:6px 6px 0 0;height:22px;line-height:22px;white-space:nowrap}
@@ -129,3 +124,32 @@ kbd{background:#4d3018;border-radius:4px;padding:2px 7px;font:inherit;font-weigh
  body.open #toggle{position:fixed;z-index:21;left:16px;top:10px}}
 @media(max-width:600px){#desk+*{}header button,header select{padding:0 9px!important}header label{gap:5px}}
 @media(prefers-reduced-motion:reduce){#desk .hint{animation:none}}
+/* ruang 3D */
+#scroller{flex:1;min-height:0;position:relative;overflow:hidden;background:#a87443;touch-action:none;cursor:grab}
+#scroller.mv,#scroller.mv *{cursor:grabbing!important}
+#sizer{position:absolute;left:0;top:0;width:1400px;height:1860px}
+#desk{position:absolute;left:0;top:0;transform-origin:0 0;width:1400px;height:1860px;user-select:none;-webkit-user-select:none;transform-style:preserve-3d}
+#desk #up,#desk #low,#desk #kn,#desk #caps{transform-style:preserve-3d}
+#up{left:0;top:0;width:1400px;height:742px;transform-origin:50% 100%;transform:rotateX(-16deg)}
+#low{left:0;top:742px;width:1400px;height:1118px;transform:translateZ(0)}
+#desk #upf,#desk #lowf{left:0;width:1400px;background:linear-gradient(90deg,#17181a,#303236 2%,#2b2d30 98%,#131415)}
+#upf{top:0;height:742px;border-radius:18px 18px 0 0;box-shadow:inset 0 3px 1px #6a6d73,inset 0 -3px 0 #101112}
+#desk #lowf{top:0;height:1118px;border-radius:0 0 18px 18px;box-shadow:inset 0 3px 0 #54575c,inset 0 -10px 16px #101112}
+#lowf>*{margin-top:-742px}
+#kn{left:0;top:0;width:0;height:0}#caps{left:0;top:70px;width:0;height:0}
+.wall{background:#17181a}
+.wl,.wr{top:0;width:96px;height:100%;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#4a4d52,#26282b 12%,#17181a)}
+.wl{left:0}.wr{left:100%}
+.wb,.wt{left:0;width:100%;height:96px;transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(#4a4d52,#222427 14%,#151617)}
+.wb{top:100%}.wt{top:0}
+#shade{left:26px;top:50px;width:1440px;height:1860px;background:#6f4722;border-radius:20px;transform:translateZ(-97px)}
+#desk .hw{transform:translateZ(20px);transform-style:preserve-3d;box-shadow:none}
+.hw::before,.hw::after{content:"";position:absolute;inset:0;border-radius:50%;background:#1b1b1c;transform:translateZ(-9px)}.hw::after{background:#0c0c0d;transform:translateZ(-18px);inset:-2px}
+#desk .fad{transform:translateZ(26px);transform-style:preserve-3d;box-shadow:none}
+.fad s{background:linear-gradient(#77797d,#2a2b2d 40%,#141414)}
+.fad s:nth-child(1){left:0;top:100%;width:100%;height:25px;transform-origin:50% 0;transform:rotateX(-90deg)}
+.fad s:nth-child(2),.fad s:nth-child(3){top:0;width:25px;height:100%;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#8b8d91,#2a2b2d 40%,#141414)}
+.fad s:nth-child(2){left:0}.fad s:nth-child(3){left:100%}
+#pop .flow{touch-action:pan-y;cursor:auto}
+/* tanpa ini, klik jatuh ke jalur di bawah kepala fader */
+#desk #lowf,#desk #upf{transform:translateZ(2px)}

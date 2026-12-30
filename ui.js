@@ -34,7 +34,7 @@ function lcdMain(){let h=btn('mt.mix',8,10,68,34,'MIX','tab')+btn('mt.matrix',80
  h+=`<div class="p" data-b="pop.meter" style="${at(648,278,146,214)}background:#070b10;cursor:pointer"><div class="h">METER</div><div class="v" style="${at(116,4)}">IN</div>${[0,-6,-12,-18,-24,-30,-40,-50,-60].map((d,i)=>`<div style="${at(64,22+i*20)}font-size:10px">${d||'OVER'}</div>`).join('')}`+[['st',8,'L'],['st',24,'R'],['mono',42,'M'],['selin',108,''],['selin',122,'']].map(([m,x,t])=>`<div class="mt" style="${at(x,24,10,166)}"><i data-m="${m}"></i></div><div style="${at(x+1,194)}font-size:10px">${t}</div>`).join('')+`<div id="cuel" style="${at(106,194)}font-size:10px;color:#ffd21f">CUE</div></div>`;
  h+=btn('pop.setup',648,498,70,32,'SETUP')+btn('pop.rec',724,498,70,32,'RECORDER')+btn('pop.scene',648,536,146,58,'<span data-t="scene"></span>');
  h+=[['BRIGHTNESS<br>LAMP','lamp'],['BRIGHTNESS<br>PANEL','panel'],['BRIGHTNESS<br>NAME','nameb'],['INPUT DELAY<br>SELECTED CH','dly']].map(([t,p],i)=>`<div class="p" style="${at(8+i*158,563,155,33)}"><div style="${at(6,5)}font-size:10px;line-height:1.1">${'ABCD'[i]} ${t}</div>${lk(p,100,15,11,i==3?'#1668e0':'#b9c9d8')}${v(p,132,10)}</div>`).join('');
- return h+'<div id="pop" hidden></div>'}
+ return h+'<div class="probe" style="left:400px;top:0;width:0;height:0"></div><div class="probe" style="left:400px;top:600px;width:0;height:0"></div><div id="pop" hidden></div>'}
 
 /* ---------- badan konsol ---------- */
 let H=`<div class="stk"><span>1</span></div><div class="logo" style="${at(500,62)}font-size:38px;letter-spacing:-1px">YAMAHA</div><div class="logo" style="${at(930,92)}font-size:12px;font-weight:500">DIGITAL MIXING CONSOLE</div><div class="logo" style="${at(1086,60)}font-size:44px;font-stretch:125%;line-height:1">QL1</div><div style="${at(1290,24,96,24)}background:#f2efe6;color:#222;font:13px/24px serif;text-align:center">AV.2.01</div><div class="panel"></div>
@@ -50,7 +50,7 @@ ${['LOW','LOW-MID','HIGH-MID','HIGH'].map((t,i)=>T(t,996+i*58,541).replace('tx',
 <div class="box" style="${at(954,606,112,106)}"></div>${T('TOUCH AND TURN',1010,610).replace('tx','tx xs')}${hw('TT',1010,666,'#e9d3c2',31)}
 <div class="box" style="${at(1080,604,294,106)}background:#1c1d1f"></div>${T('FADER BANK',1226,608)}${['1-16','17-32','ST IN/DCA','MIX/MTRX'].map((t,i)=>T(t,1140+i*62,630).replace('tx','tx xs')+key('bank.'+i,1119+i*62,650,42,30,'g','<i></i>','Fader bank '+t)).join('')}
 <button data-b="ab" style="${at(1090,686,276,22)}background:none;color:#d8d9db;font-size:12px;white-space:nowrap"><span data-t="ab"></span></button>
-<div class="low"></div><div class="tape">Saat mulai dan selesai menggunakan mohon lakukan “Recall”</div>
+<div class="tape">Saat mulai dan selesai menggunakan mohon lakukan “Recall”</div>
 <div class="box" style="${at(38,806,1150,1022)}"></div><div class="box" style="${at(1208,806,152,1022)}"></div><div class="bezel" style="left:32px;width:580px"></div><div class="bezel" style="left:618px;width:578px"></div><div class="bezel" style="left:1202px;width:164px"></div>
 <div id="bez"><div id="lcd">${lcdMain()}</div></div>`;
 const SX=[...Array(16)].map((_,i)=>44+i*70+(i>7?20:0)).concat(1214,1284);
@@ -60,7 +60,7 @@ SX.forEach((x,i)=>{const n=i<16?i+1:'AB'[i-16];H+=`<div class="st" data-s="${i}"
  Array.from({length:4},()=>'').join('')+TAPER.map(([d,p])=>`<div class="tk" style="${at(6,490+p*400,48)}"></div><div class="sm" style="${at(d>-138&&Math.abs(d)<10?57:54,482+p*400)}font-size:12px">${d>-138?Math.abs(d):'∞'}</div>`).join('')+
  [2.5,7.5,-1,-2,-3,-4,1,2,3,4,-7.5,-15,-25,-35].map(d=>`<div class="tk" style="${at(14,890-db2n(d)*400,32)}opacity:.55"></div>`).join('')+
  `<div class="trk"></div><div class="fad ${i>15?'red':''}" tabindex="0" role="slider" aria-label="Fader ${n}" data-f="${i}"></div><div class="tx" style="${at(35,966)}font-size:16px">${n}</div></div>`});
-desk.innerHTML=H;
+desk.innerHTML=H;const fads=$$('.fad');
 
 const slot=i=>{if(i==16)return'st';if(i==17)return'mono';const n=+i+1;return[()=>'ch'+n,()=>'ch'+(n+16),()=>n<9?'si'+n:'dca'+(n-8),()=>U.mtx?(n<9?'mtx'+n:null):'mix'+n][U.bank]()};
 const tag=id=>id.replace(/^ch/,'CH').replace(/^si/,'STIN').replace(/^dca/,'DCA').replace(/^mix/,'MX').replace(/^mtx/,'MT').replace('mono','MONO').replace(/^st$/,'ST');
@@ -140,7 +140,7 @@ function refresh(){const x=E();
   if(el.classList.contains('k'))el.firstElementChild&&(el.querySelector('b').style.setProperty('--r',(n*270-135)+'deg'));else if(el.classList.contains('lf'))el.style.top=(85-n*72)+'px';else if(el.classList.contains('gq'))el.style.top=(470-n*400)+'px';
   el.classList.toggle('act',el.dataset.p!=='TT'&&p===U.act&&!!el.closest('#lcd'))}
  $$('[data-band]').forEach(el=>el.style.boxShadow=el.dataset.band==U.band?'inset 0 0 0 2px #dff':'none');
- $$('.st').forEach((el,i)=>{const s=slot(i),L=$('.lab',el),bar=$('.bar',el),f=$('.fad',el),sp=L.children;if(!s){sp[0].hidden=true;sp[1].textContent=sp[2].textContent=sp[3].textContent='';bar.style.setProperty('--c','#333');f.style.top='890px';return}
+ $$('.st').forEach((el,i)=>{const s=slot(i),L=$('.lab',el),bar=$('.bar',el),f=fads[i],sp=L.children;if(!s){sp[0].hidden=true;sp[1].textContent=sp[2].textContent=sp[3].textContent='';bar.style.setProperty('--c','#333');f.style.top='890px';return}
   const e=D.e[s],q=param('strip.'+s),n=e.name;sp[0].hidden=!isIn(s)||!e.comp;sp[1].textContent=n;L.style.setProperty('--fs',(n.length<6?25:n.length<8?21:17)+'px');sp[2].textContent=tag(s);sp[3].textContent=fdb(q.get());bar.style.setProperty('--c',e.c);f.style.top=(890-v2n(q)*400)+'px';f.setAttribute('aria-valuenow',Math.round(v2n(q)*100));f.setAttribute('aria-valuetext',fdb(q.get())+' dB');L.classList.toggle('sel',s===U.sel)});
  $('#cn').style.background=x.c;$('#cuei').style.background=U.cue.length?'#ffd21f':'';$('#cuei').style.color=U.cue.length?'#5a4600':'';$('#cuel').hidden=!U.cue.length;
  desk.style.setProperty('--nb',U.nameb);$('#lcd').style.filter=`brightness(${.45+U.panel*.69})`;desk.style.filter='';desk.style.backgroundColor='';
@@ -153,12 +153,17 @@ let g=null,rq=0;const soon=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;refres
 const isPar=e=>e.target.closest?.('[data-p],[data-f]');
 function setP(p,n){const q=param(p);q.set(n2v(q,n));if(!/^(lamp|panel|nameb|phones|oscL)/.test(p))U.edit=true;save();soon()}
 function usable(p){return p&&!(p.startsWith('geq')&&!E().geq)}
-desk.addEventListener('pointerdown',e=>{const el=isPar(e);if(!el||g)return;const p=pid(el);if(!usable(p))return;e.preventDefault();el.focus({preventScroll:true});mark();
+// Arah gerak penuh (0 ke 1) di layar, supaya fader tetap ikut jari waktu mixer miring
+const mid=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+function axis(el){const f=el.dataset.f,lf=el.classList.contains('lf'),gq=el.classList.contains('gq');let a,b,k=1;
+ if(f!=null){const t=$$('.tk',$$('.st')[f]);a=t[10];b=t[0]}else if(lf||gq){const p=$$('.probe');a=p[1];b=p[0];k=(lf?72:400)/600}else return[0,-170];
+ const[x,y]=mid(a),[u,w]=mid(b),v=[(u-x)*k,(w-y)*k];return Math.hypot(...v)<30?[0,-170]:v}
+desk.addEventListener('pointerdown',e=>{const el=isPar(e);if(!el||g||e.button)return;const p=pid(el);if(!usable(p))return;e.preventDefault();el.focus({preventScroll:true});mark();
  if(el.dataset.p&&el.dataset.p!=='TT'){U.act=p;if(/^eq\.\d/.test(p))U.band=+p[3]}
- const r=desk.getBoundingClientRect().width/1400,lcd=el.closest('#lcd')?.8587:1;
- g={el,p,y:e.clientY,n:v2n(param(p)),id:e.pointerId,t:el.dataset.f!=null?400*r:el.classList.contains('lf')?72*r*lcd:el.classList.contains('gq')?400*r*lcd:170};
+ const dir=axis(el);
+ g={el,p,x:e.clientX,y:e.clientY,n:v2n(param(p)),id:e.pointerId,v:dir};
  el.setPointerCapture(e.pointerId);el.classList.add('drag');refresh()});
-desk.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;g.n+=(g.y-e.clientY)/g.t*(e.shiftKey?.2:1);g.y=e.clientY;setP(g.p,g.n);const q=param(g.p);say(`${g.el.dataset.f!=null?(D.e[g.p.slice(6)].name||tag(g.p.slice(6))):g.el.getAttribute('aria-label')}: ${q.f(q.get())}`)});
+desk.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const[a,b]=g.v;g.n+=((e.clientX-g.x)*a+(e.clientY-g.y)*b)/(a*a+b*b)*(e.shiftKey?.2:1);g.x=e.clientX;g.y=e.clientY;setP(g.p,g.n);const q=param(g.p);say(`${g.el.dataset.f!=null?(D.e[g.p.slice(6)].name||tag(g.p.slice(6))):g.el.getAttribute('aria-label')}: ${q.f(q.get())}`)});
 const end=()=>{if(g){g.el.classList.remove('drag');g=null}};for(const t of['pointerup','pointercancel','lostpointercapture'])desk.addEventListener(t,end);
 desk.addEventListener('dblclick',e=>{const el=isPar(e);if(!el)return;const p=pid(el);if(!usable(p))return;param(p).set(param(p).def);U.edit=true;save();soon()});
 desk.addEventListener('wheel',e=>{const el=isPar(e);if(!el||document.activeElement!==el)return;const p=pid(el);if(!usable(p))return;e.preventDefault();setP(p,v2n(param(p))-Math.sign(e.deltaY)*.012)},{passive:false});
@@ -176,15 +181,11 @@ pw.onclick=boot;
 $('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!isIn(U.sel)){say('Pilih channel input dulu (tombol SEL).');e.target.value='';return}if(!A.ctx)await boot();if(!A.ready)return;try{const n=E().name;await loadFile(f);say(`“${f.name}” sekarang masuk ke ${n}.`)}catch(x){say('File itu nggak bisa dibaca sebagai audio.')}e.target.value=''};
 
 /* ---------- tampilan & meter ---------- */
-let view='fit';const sc=$('#scroller');
-function layout(scroll){const w=sc.clientWidth,h=sc.clientHeight,few=w<700;let s,x=0,y=0;if(view==='fit')s=Math.min(1.15,(w-(few?8:32))/1400);else if(view==='lcd'){s=few?.95:Math.min(w/720,h/550);x=233;y=142}else{s=few?Math.max(.62,h/1040):Math.min(w/1400,1.15);if(few)s=Math.min(s,w/360);x=few?36:0;y=804}
- const z=$('#sizer');z.style.width=1400*s+'px';z.style.height=1860*s+'px';desk.style.transform=`scale(${s})`;if(scroll){sc.scrollLeft=x*s;sc.scrollTop=y*s}$$('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===view))}
-$$('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;layout(true)});const ro=new ResizeObserver(()=>layout(false));ro.observe(sc);
 const leds=$$('[data-l]').map(el=>{const[i,d]=el.dataset.l.split('.');return[el,+i,+d]});let sec=0;
 function meters(){requestAnimationFrame(meters);const run=A.ready&&A.ctx.state==='running',lv=id=>run&&A.lv[id]||{i:-120,o:-120,k:-120,g1:0,g2:0};
  for(const[el,i,d]of leds){const s=slot(i),m=s?(isIn(s)?lv(s).i:lv(s).o):-120,o=m>=(d||-.5);if(el._o!==o){el._o=o;el.classList.toggle('on',o)}}
  for(const el of $$('[data-m]')){const m=el.dataset.m;if(m[0]==='k'){const q=Math.max(0,Math.min(1,(lv(U.sel).k+60)/60));el.style.clipPath=`inset(0 ${100-q*100}% 0 0)`;continue}
   const x=m==='selin'?(U.cue.length&&run?A.lv.cue:lv(U.sel).i):isIn(m)?lv(m).i:lv(m).o;el.style.clipPath=`inset(${100-Math.max(0,Math.min(1,(x+60)/60))*100}% 0 0 0)`}
  const t=Math.floor(Date.now()/1000);if(t!==sec){sec=t;$('[data-t=clock]').textContent=txt.clock()}}
-refresh();layout(true);meters();
-window.SIM={say,pop,boot,view:v=>{view=v;layout(true)},relayout:()=>layout(false),U,A,get D(){return D},press,refresh,sync}}
+refresh();meters();
+window.SIM={say,pop,boot,U,A,get D(){return D},press,refresh,sync}}
